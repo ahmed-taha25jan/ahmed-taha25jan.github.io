@@ -1,0 +1,187 @@
+/* صفحة أحمد محمد طه — تنسيق بسيط، بدون خطوط خارجية، يبدأ من الموبايل. */
+
+:root {
+  --ink: #251f21;
+  --ink-2: #5a5457;
+  --rule: #e2dddb;
+  --ground: #ffffff;
+  --tint: #f6f3f1;
+  --link: #1c6b5a;
+  --link-hover: #145043;
+  --focus: #1c6b5a;
+  --measure: 40rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Segoe UI", "Noto Naskh Arabic", "Traditional Arabic", Tahoma, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+
+/* للصفحة الإنجليزية: خط لاتيني أوضح */
+html[lang="en"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  z-index: 10;
+}
+.skip:focus { inset-inline-start: 0; }
+
+.site-header,
+main,
+.site-footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding-inline: 1.15rem;
+}
+
+.site-header { padding-block: 2rem 0.5rem; }
+
+.kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  text-transform: none;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0.35rem 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+.subtitle strong { color: var(--ink); }
+
+.lead {
+  font-size: 1.12rem;
+  line-height: 1.85;
+  margin: 0 0 2rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 2.4rem 0 0.75rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.02rem;
+  margin: 1.6rem 0 0.5rem;
+  color: var(--ink);
+}
+
+p { margin: 0 0 1.1rem; }
+
+ul, ol { margin: 0 0 1.2rem; padding-inline-start: 1.4rem; }
+li { margin-block-end: 0.6rem; }
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.note {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  background: var(--tint);
+  border-inline-start: 3px solid var(--rule);
+  padding: 0.8rem 1rem;
+  margin: 0 0 1.3rem;
+}
+
+.toc {
+  background: var(--tint);
+  padding: 1rem 1.2rem;
+  margin: 0 0 2rem;
+}
+.toc-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  border: 0;
+  padding: 0;
+}
+.toc ol { margin: 0; font-size: 0.97rem; }
+.toc li { margin-block-end: 0.35rem; }
+
+figure { margin: 1.6rem 0; }
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+.portrait img {
+  max-width: 800px;
+  margin-inline: auto;
+}
+figcaption {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin-block-start: 0.55rem;
+}
+
+.accounts, .sources { padding-inline-start: 1.4rem; }
+.sources li { margin-block-end: 0.9rem; }
+.sources a { word-break: break-word; }
+.sources[dir="ltr"] { text-align: left; }
+
+.site-footer {
+  margin-block-start: 3rem;
+  padding-block: 1.5rem 3rem;
+  border-block-start: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+@media (min-width: 48rem) {
+  body { font-size: 19px; }
+  .site-header, main, .site-footer { padding-inline: 1.5rem; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.5rem; }
+  .lead { font-size: 1.18rem; }
+}
+
+@media print {
+  body { font-size: 11pt; line-height: 1.5; }
+  .toc, .skip { display: none; }
+  a { color: var(--ink); text-decoration: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  h2 { page-break-after: avoid; }
+}
